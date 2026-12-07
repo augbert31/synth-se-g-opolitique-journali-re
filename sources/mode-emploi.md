@@ -1,5 +1,7 @@
 # Mode d'emploi — collecte quotidienne du Collecteur
 
+> **Automatisation active** : une boucle planifiée dans la session Vibe du Collecteur déclenche la chaîne complète (script + complétion de la synthèse + commit) **tous les jours à 8h30** (heure locale). Limite : la boucle ne s'exécute que si la session/app est ouverte et inactive ; un jour manqué n'est pas rattrapé automatiquement (relancer le script manuellement, éventuellement avec `--heures 48`).
+
 ## Lancer la collecte
 
 ### Préparation (une seule fois)
