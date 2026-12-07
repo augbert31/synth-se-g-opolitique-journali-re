@@ -1,0 +1,101 @@
+{
+  "commentaire": "Liste des flux RSS consultés par scripts/collecte_synthese.py. Tous gratuits et publics. Pour ajouter ou retirer une source : voir sources/mode-emploi.md.",
+  "flux": [
+    {
+      "nom": "Le Monde – Économie",
+      "url": "https://www.lemonde.fr/economie/rss_full.xml",
+      "langue": "fr",
+      "angle": "macro",
+      "section_defaut": "macro",
+      "frequence": "continue"
+    },
+    {
+      "nom": "Le Figaro – Économie",
+      "url": "https://www.lefigaro.fr/rss/figaro_economie.xml",
+      "langue": "fr",
+      "angle": "macro",
+      "section_defaut": "macro",
+      "frequence": "continue"
+    },
+    {
+      "nom": "France 24 – Économie",
+      "url": "https://www.france24.com/fr/economie/rss",
+      "langue": "fr",
+      "angle": "macro",
+      "section_defaut": "macro",
+      "frequence": "continue"
+    },
+    {
+      "nom": "Challenges",
+      "url": "https://www.challenges.fr/rss.xml",
+      "langue": "fr",
+      "angle": "marchés",
+      "section_defaut": "marches",
+      "frequence": "continue"
+    },
+    {
+      "nom": "Federal Reserve – communiqués de presse",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "langue": "en",
+      "angle": "macro",
+      "section_defaut": "macro",
+      "frequence": "quelques fois par semaine"
+    },
+    {
+      "nom": "BCE (ECB) – communiqués de presse",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "langue": "en",
+      "angle": "macro",
+      "section_defaut": "macro",
+      "frequence": "quelques fois par semaine"
+    },
+    {
+      "nom": "BBC News – Business",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "langue": "en",
+      "angle": "macro",
+      "section_defaut": "macro",
+      "frequence": "continue"
+    },
+    {
+      "nom": "The Guardian – Business",
+      "url": "https://www.theguardian.com/uk/business/rss",
+      "langue": "en",
+      "angle": "macro",
+      "section_defaut": "macro",
+      "frequence": "continue"
+    },
+    {
+      "nom": "CNBC – Markets",
+      "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "langue": "en",
+      "angle": "marchés",
+      "section_defaut": "marches",
+      "frequence": "continue"
+    },
+    {
+      "nom": "MarketWatch – Top Stories",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "langue": "en",
+      "angle": "marchés",
+      "section_defaut": "marches",
+      "frequence": "continue"
+    },
+    {
+      "nom": "The New York Times – Business",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+      "langue": "en",
+      "angle": "marchés",
+      "section_defaut": "marches",
+      "frequence": "continue"
+    },
+    {
+      "nom": "Al Jazeera – Tous les titres",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "langue": "en",
+      "angle": "géopolitique",
+      "section_defaut": "geopolitique",
+      "frequence": "continue"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Environnement virtuel du Collecteur (non versionné)
+.venv/
+
+# Python
+__pycache__/
+*.pyc
