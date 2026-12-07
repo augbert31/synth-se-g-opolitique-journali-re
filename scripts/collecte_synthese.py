@@ -216,6 +216,13 @@ def generer_markdown(jour: datetime, items: list[Item], rapport: list[str]) -> s
         "_(À compléter par le Collecteur : analyse factuelle des principaux thèmes, "
         "en distinguant **fait**, **interprétation** et **opinion**.)_",
         "",
+        "## Impact sur les cours — lecture qualitative",
+        "",
+        "_(À compléter par le Collecteur : pour chaque société/actif coté concerné par les "
+        "actualités du jour, décrire l'impact qualitatif **rapporté par les sources** sur le "
+        "cours (souvent intraday, non clôturé). Pas de chiffre inventé : si aucun mouvement "
+        "n'est rapporté, le dire. Ce n'est pas un conseil d'investissement.)_",
+        "",
         "## Points à observer demain",
         "",
         "_(À compléter par le Collecteur : 2–3 points à suivre.)_",

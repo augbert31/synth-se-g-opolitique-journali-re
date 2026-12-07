@@ -36,8 +36,9 @@ Ce que fait le script :
 
 1. Ouvrir `syntheses/AAAA-MM-JJ.md`, corriger d'éventuels classements erronés (l'heuristique par mots-clés est approximative — marquer les reclassements « *(reclassé manuellement)* »).
 2. Compléter la section **« Synthèse du jour »** : analyse des principaux thèmes en distinguant **fait / interprétation / opinion**, chaque affirmation citant **source + lien + date**.
-3. Compléter **« Points à observer demain »** (2–3 points).
-4. Committer : `git add` + `git commit` (message daté et explicite).
+3. Compléter la section **« Impact sur les cours — lecture qualitative »** : pour chaque société/actif coté concerné par les actualités du jour, décrire l'impact sur le cours **tel que rapporté par les sources** (souvent intraday). Règles : **aucun chiffre inventé** — si nos flux gratuits ne rapportent pas de cotation ou de mouvement, l'écrire explicitement ; rappeler qu'il ne s'agit pas d'un conseil d'investissement ; les sociétés non cotées (ex. SpaceX) n'ont pas de cours de Bourse.
+4. Compléter **« Points à observer demain »** (2–3 points).
+5. Committer : `git add` + `git commit` (message daté et explicite).
 
 ## Ajouter ou retirer une source
 
@@ -51,6 +52,7 @@ Règles de charte pour toute source : pas de flux derrière un paywall dur, pas 
 ## Limites connues
 
 - **Pas d'exhaustivité.** Les flux RSS reflètent les choix éditoriaux de chaque source ; une actualité absente de ces flux reste invisible pour le projet. Les sources gratuites ne couvrent pas tout (Reuters, Bloomberg, Les Échos sont exclus ou payants).
+- **Pas de cotations en temps réel.** Les sources gratuites du projet ne fournissent pas de cours de marché : l'analyse d'impact sur les cours ne peut s'appuyer que sur les mouvements **rapportés par les articles** (le plus souvent intraday), sans aucune donnée chiffrée inventée. Les cours de clôture et les volumes ne sont pas vérifiables avec ces sources.
 - **Classement approximatif.** Le tri par mots-clés se trompe parfois (cf. reclassements manuels dans les synthèses) : l'ébauche doit toujours être relue par un humain.
 - **Fenêtre de 24 h.** Les items plus anciens disparaissent ; les jours sans publication (week-end, jours fériés) donnent des synthèses maigres — utiliser `--heures 48` si besoin.
 - **Fiabilité variable des flux.** Un flux peut tomber en panne ou changer d'URL : le rapport de collecte en bas de chaque synthèse indique les flux qui échouent (⚠️) ; retester l'URL et corriger `flux.json` si l'échec persiste.
