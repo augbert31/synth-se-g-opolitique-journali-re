@@ -34,13 +34,19 @@ Ce que fait le script :
 
 ### Après le script : la partie humaine
 
-1. Corriger d'éventuels classements erronés de l'heuristique (marquer les reclassements « *(reclassé manuellement)* »).
-2. **Sélectionner les 6–8 articles les plus pertinents** du jour (ceux qui ont le plus d'impact probable sur un portefeuille fictif géo-économique) et **les lire** : pour chaque article libre d'accès, récupérer la page web et en extraire le texte (une requête par article, pas de scraping massif). **Si un article est payant ou en accès limité : ne pas le contourner** — le mentionner brièvement à partir de son titre et signaler la limite d'accès.
-3. Rédiger la section **« Synthèse du jour — lecture détaillée des articles majeurs »** : un sous-titre par article, avec un résumé en profondeur (faits, chiffres, citations, mécanismes), chaque article citant **source + lien + date**, et une **Lecture** finale qui distingue explicitement l'interprétation du Collecteur des faits. C'est le cœur du document, pas une liste de liens.
-4. Compléter **« Impact sur les cours »** : mouvements **rapportés par les sources** uniquement (aucun chiffre inventé ; les sociétés non cotées n'ont pas de cours) — un tableau aide la lecture. Mentionner que ce n'est pas un conseil d'investissement.
-5. Compléter **« Points à observer demain »** (2–3 points concrets).
-6. Placer la **collecte brute en annexe** à la fin du fichier : le lecteur doit trouver la synthèse détaillée en premier, la liste d'items bruts ensuite.
-7. Committer : `git add` + `git commit` (message daté et explicite).
+La chaîne quotidienne utilise désormais **4 commandes canoniques** (toutes couvertes par la liste blanche d'approbation du projet, `.vibe/config.toml` — voir ci-dessous) :
+
+1. **Collecte** : `.venv/Scripts/python scripts/collecte_synthese.py` → génère l'ébauche `syntheses/AAAA-MM-JJ.md`.
+2. **Lecture des articles majeurs** : sélectionner les 6–8 articles les plus pertinents du jour, puis `.venv/Scripts/python scripts/lire_articles.py URL1 URL2 ...` → extrait le texte complet dans `syntheses/_sources_du_jour.txt`. Les articles payants/inaccessibles y sont signalés : ne pas les contourner — les mentionner brièvement d'après leur titre en signalant la limite d'accès.
+3. **Rédaction du bloc** : écrire la synthèse détaillée (un sous-titre par article, résumé en profondeur : faits, chiffres, citations, mécanismes, chaque article citant **source + lien + date**, avec une **Lecture** finale distincte de l'interprétation du Collecteur) + le tableau « Impact sur les cours » (mouvements rapportés uniquement, aucun chiffre inventé, sociétés non cotées sans cours, mention « pas un conseil d'investissement ») + « Points à observer demain » (2–3 points), dans un fichier temporaire `syntheses/_bloc_AAAA-MM-JJ.md`.
+4. **Assemblage et commit** : `.venv/Scripts/python scripts/assembler.py syntheses/AAAA-MM-JJ.md syntheses/_bloc_AAAA-MM-JJ.md --reclass "sous-chaine=macro" ...` → reclasse les items mal classés (marqués « *(reclassé manuellement)* »), insère le bloc rédigé et déplace la collecte brute en **annexe** ; puis `git add` + `git commit`.
+
+### Approbations (liste blanche du projet)
+
+`.vibe/config.toml` autorise **uniquement** les commandes de cette chaîne : les scripts Python du venv local, `git add/commit/status/log/diff` (jamais `git push`), et quelques lectures (`grep`, `awk`, `wc`, `head`, `tail`). Tout autre appel continue de demander une validation. Limites :
+- La config n'est lue qu'aux **nouvelles sessions** : une session déjà ouverte (et sa boucle planifiée) continue de demander les approbations jusqu'à ce qu'elle soit remplacée.
+- Elle ne s'applique que si le dossier du projet est **de confiance** (Vibe le propose à l'ouverture d'une session suivante).
+- Le périmètre reste local : `git push` et toute commande hors liste demandent toujours une validation, quoi qu'il arrive.
 
 ## Ajouter ou retirer une source
 

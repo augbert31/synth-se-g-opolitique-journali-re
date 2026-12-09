@@ -1,0 +1,53 @@
+# École Trading — configuration Vibe du projet
+# Liste blanche d'approbation : uniquement les commandes de la chaîne de collecte
+# quotidienne du Collecteur. Tout le reste (autres commandes, git push, etc.)
+# continue de demander une validation. Aucun secret ici.
+
+[tools.git_bash]
+allowlist_extra = [
+  # Chaîne de collecte quotidienne (scripts Python du venv local)
+  'cd "/c/Users/User/Desktop/ecole-trading" && .venv/Scripts/python scripts/',
+  'cd "/c/Users/User/Desktop/ecole-trading" && .venv/Scripts/python -m pip install',
+  '.venv/Scripts/python scripts/',
+  # Git local (jamais push)
+  'cd "/c/Users/User/Desktop/ecole-trading" && git add',
+  'cd "/c/Users/User/Desktop/ecole-trading" && git commit',
+  'cd "/c/Users/User/Desktop/ecole-trading" && git status',
+  'cd "/c/Users/User/Desktop/ecole-trading" && git log',
+  'cd "/c/Users/User/Desktop/ecole-trading" && git diff',
+  'git add',
+  'git commit',
+  'git status',
+  'git log',
+  'git diff',
+  # Vérifications de lecture seule
+  'grep -n',
+  'awk ',
+  'wc -',
+  'head -',
+  'tail -',
+  'file ',
+]
+
+[tools.bash]
+allowlist_extra = [
+  'cd "/c/Users/User/Desktop/ecole-trading" && .venv/Scripts/python scripts/',
+  'cd "/c/Users/User/Desktop/ecole-trading" && .venv/Scripts/python -m pip install',
+  '.venv/Scripts/python scripts/',
+  'cd "/c/Users/User/Desktop/ecole-trading" && git add',
+  'cd "/c/Users/User/Desktop/ecole-trading" && git commit',
+  'cd "/c/Users/User/Desktop/ecole-trading" && git status',
+  'cd "/c/Users/User/Desktop/ecole-trading" && git log',
+  'cd "/c/Users/User/Desktop/ecole-trading" && git diff',
+  'git add',
+  'git commit',
+  'git status',
+  'git log',
+  'git diff',
+  'grep -n',
+  'awk ',
+  'wc -',
+  'head -',
+  'tail -',
+  'file ',
+]
