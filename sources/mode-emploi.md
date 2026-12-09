@@ -34,11 +34,13 @@ Ce que fait le script :
 
 ### Après le script : la partie humaine
 
-1. Ouvrir `syntheses/AAAA-MM-JJ.md`, corriger d'éventuels classements erronés (l'heuristique par mots-clés est approximative — marquer les reclassements « *(reclassé manuellement)* »).
-2. Compléter la section **« Synthèse du jour »** : analyse des principaux thèmes en distinguant **fait / interprétation / opinion**, chaque affirmation citant **source + lien + date**.
-3. Compléter la section **« Impact sur les cours — lecture qualitative »** : pour chaque société/actif coté concerné par les actualités du jour, décrire l'impact sur le cours **tel que rapporté par les sources** (souvent intraday). Règles : **aucun chiffre inventé** — si nos flux gratuits ne rapportent pas de cotation ou de mouvement, l'écrire explicitement ; rappeler qu'il ne s'agit pas d'un conseil d'investissement ; les sociétés non cotées (ex. SpaceX) n'ont pas de cours de Bourse.
-4. Compléter **« Points à observer demain »** (2–3 points).
-5. Committer : `git add` + `git commit` (message daté et explicite).
+1. Corriger d'éventuels classements erronés de l'heuristique (marquer les reclassements « *(reclassé manuellement)* »).
+2. **Sélectionner les 6–8 articles les plus pertinents** du jour (ceux qui ont le plus d'impact probable sur un portefeuille fictif géo-économique) et **les lire** : pour chaque article libre d'accès, récupérer la page web et en extraire le texte (une requête par article, pas de scraping massif). **Si un article est payant ou en accès limité : ne pas le contourner** — le mentionner brièvement à partir de son titre et signaler la limite d'accès.
+3. Rédiger la section **« Synthèse du jour — lecture détaillée des articles majeurs »** : un sous-titre par article, avec un résumé en profondeur (faits, chiffres, citations, mécanismes), chaque article citant **source + lien + date**, et une **Lecture** finale qui distingue explicitement l'interprétation du Collecteur des faits. C'est le cœur du document, pas une liste de liens.
+4. Compléter **« Impact sur les cours »** : mouvements **rapportés par les sources** uniquement (aucun chiffre inventé ; les sociétés non cotées n'ont pas de cours) — un tableau aide la lecture. Mentionner que ce n'est pas un conseil d'investissement.
+5. Compléter **« Points à observer demain »** (2–3 points concrets).
+6. Placer la **collecte brute en annexe** à la fin du fichier : le lecteur doit trouver la synthèse détaillée en premier, la liste d'items bruts ensuite.
+7. Committer : `git add` + `git commit` (message daté et explicite).
 
 ## Ajouter ou retirer une source
 
